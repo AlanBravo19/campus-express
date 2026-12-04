@@ -1,0 +1,35 @@
+TRAZABILIDAD DE LA SOLUCIÓN
+RF1 Usuarios: registro, RUT, correo institucional, contraseña confirmada,
+PBKDF2, sesión, permisos, verificación documental simulada.
+RF2 Menú e inventario: disponibilidad compartida por API, reserva atómica,
+reposición, actualización de catálogo.
+RF3 Pedidos: carrito, cantidades, total recalculado en servidor y reserva.
+RF4 Pagos: pasarela simulada, rechazo/reintento, aprobación única.
+RF5 Cocina: panel de escritorio, únicamente órdenes pagadas y avance válido.
+RF6 Ticket y notificaciones: identificador, hora estimada, avisos por estado.
+RF7 Catálogo: altas, precios, stock y bajas.
+RF8 Reportes: ventas pagadas, ranking y tiempo de preparación.
+RF9 Multi punto de venta: sedes, varios casinos por sede, alta,
+activación y desactivación; selección y persistencia del lugar de trabajo.
+Control de alcance en servidor para catálogo, pedidos y reportes.
+RNF4: la relación Sede -> PuntoVenta -> Producto/Pedido permite agregar
+sedes y establecimientos sin cambiar las entidades centrales.
+
+DIAGRAMAS: el modelo de estados CREADO, PAGADO, EN_PREPARACION, LISTO,
+ENTREGADO y CANCELADO se aplica en servidor; la reserva concurrente está
+protegida por monitor Java; las notificaciones derivan de eventos.
+El prototipo concentra la lógica en una clase Java para facilitar
+ejecución sin herramientas de compilación externas; no replica la
+separación física de todos los paquetes del diseño objetivo.
+
+PRUEBAS EJECUTADAS SOBRE API
+- Registro y aprobación, bloqueo previo a verificación.
+- Aislamiento de favoritos e historial entre dos compradores.
+- Dos solicitudes concurrentes por la última unidad: una sola reserva.
+- Rechazo de pago por usuario ajeno y de pago duplicado.
+- Rechazo simulado no envía pedido a cocina; aprobación sí.
+- Cambio de estados hasta entrega y cancelación que devuelve stock.
+- Alta de sedes y casinos, duplicados e inactivación, carrito multisede.
+- Aislamiento de catálogo, pedidos y reportes por punto de venta.
+- Persistencia de la ubicación y sedes tras reinicio.
+Resultado: pruebas del escenario principal aprobadas.
