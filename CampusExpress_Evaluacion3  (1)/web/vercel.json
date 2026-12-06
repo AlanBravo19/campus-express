@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://campus-express-28ds.onrender.com/api/:path*"
+    }
+  ]
+}
